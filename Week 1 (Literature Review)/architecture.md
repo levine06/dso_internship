@@ -47,7 +47,9 @@ U-Net is convolution-based which limits its ability to model long-range dependen
   <img src="images/DiT.png" alt="Diffusion Transformer Architecture" width="700">
 </p>
 
-<p align="center"><em>Figure 2: Diffusion Transformer (DiT) denoising architecture showing latent tokenisation, repeated transformer blocks, and noise prediction through self-attention, cross-attention, and feed-forward layers.</em></p>
+<p align="center">
+    <em>Figure 2: Diffusion Transformer (DiT) denoising architecture.</em>
+</p>
 
 ### Architecture
 Tokenisation
@@ -55,15 +57,15 @@ Tokenisation
 - Tokens are converted into vector embeddings for transformer proessing
 
 Repeated Transformer Blocks
-- Self-attention, cross attention and feed-forward layers are stacked repeatedly to progressively refine noisy latents toward the final clean output
+- Self-attention, cross attention and feed-forward layers are stacked repeatedly to progressively refine noisy latents toward the clean latent output
 
 * Self-Attention
-    - Each token attends to every other token, enabling direct modelling of long-range spatial and temporal dependencies
+    - Allows latent video token to attend to every other token and exchange spatial and temporal info (full attention) during denoising
     - Improves global coherence as distant regions and frames can influence each other directly
 
 * Cross-Attention
-    - Text embeddings from text encoder are injected into denoising process
-    - Allows model to align generated content with input prompt
+    - Allows latent video tokens to attend to text tokens derived from input prompt
+    - Injects prompt conditioning into the denoising process to align generated content with imput prompt
 
 * Feed-Forward Layers
     - Multi-layer perceptrons process attended token representations
