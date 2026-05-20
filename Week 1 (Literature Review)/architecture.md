@@ -1,17 +1,61 @@
-# 1. Architecture
-A typical text-to-video pipeline consists of:
-- Text encoder
-- Latent encoder / decoder (VAE)
-- Denoising network
-- Scheduler
-- Inference optimisation modules
+# 1. Video Generation Pipeline
+1. Text encoder
+    - converts prompt into vector embeddings
+    - e.g. CLIP text encoder, T5, LLM-based text encoder
 
-Video generation has an extra temporal dimension unlike image generation, requiring the model to generate both visually realistic frames and coherent motion across time.
-Key challenges include:
-- Spatial Consistency: Object should remain visually consistent within frames
-- Temporal Consistency: Objects should remain consistent across time
-- Motion Realism
-- Prompt Alignment
-- High Computational and Memory Requirements due to larger tensors
+2. Encoder & Decoder
+    - Encoder compresses video into smaller latent as denoising raw video directly is very expensive
+    - After diffusion, decoder converts compressed latent back into pixels
+    - usually VAE and latest models employ spatial and temporal compression
 
+3. Denoising network
+    - Predicts the noise present in sample at current timestep
+    - U-Net denoiser (e.g. stable diffusion) or Transformer denoiser (e.g. DiT, Sora-like architectures)
 
+4. Scheduler
+    - Uses the predicted noise from denoising network to determine how the sample should be updated at each timestep
+    - e.g. DDPM, DDIM, Euler, DPM-Solver, PNDM
+
+# 2. Denoising Networks
+## U-Net Denoisers
+### Architecture
+Encoder
+- Repeated Conv + ReLU layers extract features and introduce non-linearities allowing the model to learn increasingly complex representations
+- Downsampling to reduce spatial resolution
+
+Skip Connections
+- Passes intermediate feature maps from encoder to the decoder at the same resolution level
+- Allows decoder features which are higher level to be combined with encoder features which contain more spatial information, improving reconstruction accuracy
+
+Decoder
+- Upsampling layers to increase spatial resolution
+- Repeated Conv + ReLU layers progressively reconstruct output image by combining encoder and decoder features
+
+### Limitations
+U-Net is convolution-based which limits its ability to model long-range dependencies efficiently. Convolution kernels focus on local neighbourhoods, so relationships between distant objects within a frame or across widely separated frames must be propagated through multiple layers. This is less efficient compared to transformer architectures which use direct global attention. As a reslt, U-Net based models suffer from weaker global coherence, including poorer temporal consistency across frames, spatial consistency between distant regions and reduced scene semantic consistency.
+
+## Transformer Denoisers
+### Architecture
+Tokenisation
+- Splits latent representation into tokens
+- Tokens are converted into vector embeddings for transformer proessing
+
+Repeated Transformer Blocks
+- Self-attention, cross attention and feed-forward layers are stacked repeatedly to progressively refine noisy latents toward the final clean output
+
+* Self-Attention
+    - Each token attends to every other token, enabling direct modelling of long-range spatial and temporal dependencies
+    - Improves global coherence as distant regions and frames can influence each other directly
+
+* Cross-Attention
+    - Text embeddings from text encoder are injected into denoising process
+    - Allows model to align generated content with input prompt
+
+* Feed-Forward Layers
+    - Multi-layer perceptrons process attended token representations
+    - Introduce non-linearity and refine learned features
+
+### Advantages
+Direct global attention enables efficient modelling of long-range dependencies, resulting in better temporal consistency, spatial consistency and scene semantic consistency.
+
+Most recent state-of-the-art video generation models including Open-Sora, HunyuanVideo and Wan use transformer-based denoisers.
