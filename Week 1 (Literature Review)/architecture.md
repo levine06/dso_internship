@@ -18,6 +18,14 @@
 
 # 2. Denoising Networks
 ## U-Net Denoisers
+<p align="center">
+  <img src="images/unet.png" alt="U-Net Architecture" width="700">
+</p>
+
+<p align="center">
+    <em>Fig 1: U-Net architecture showing the encoder-decoder structure with skip connections for feature preservation.</em>
+</p>
+
 ### Architecture
 Encoder
 - Repeated Conv + ReLU layers extract features and introduce non-linearities allowing the model to learn increasingly complex representations
@@ -35,6 +43,12 @@ Decoder
 U-Net is convolution-based which limits its ability to model long-range dependencies efficiently. Convolution kernels focus on local neighbourhoods, so relationships between distant objects within a frame or across widely separated frames must be propagated through multiple layers. This is less efficient compared to transformer architectures which use direct global attention. As a reslt, U-Net based models suffer from weaker global coherence, including poorer temporal consistency across frames, spatial consistency between distant regions and reduced scene semantic consistency.
 
 ## Transformer Denoisers
+<p align="center">
+  <img src="images/DiT.png" alt="Diffusion Transformer Architecture" width="700">
+</p>
+
+<p align="center"><em>Figure 2: Diffusion Transformer (DiT) denoising architecture showing latent tokenisation, repeated transformer blocks, and noise prediction through self-attention, cross-attention, and feed-forward layers.</em></p>
+
 ### Architecture
 Tokenisation
 - Splits latent representation into tokens
