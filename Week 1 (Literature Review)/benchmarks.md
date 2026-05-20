@@ -1,5 +1,5 @@
 # Benchmarks
-Evaluating video generation models for social media applications requires benchmark metrics that assess computational efficiency, generation quality, semantic accuracy, and real-world performance.
+Evaluating video generation models for social media applications requires benchmark metrics that assess computational efficiency, generation quality, prompt alignment, and real-world performance.
 
 ## 1. Computational Efficiency
 Evaluates the practicality of deploying video generation models in real-world scenarios.
@@ -22,43 +22,41 @@ Evaluates the practicality of deploying video generation models in real-world sc
 Evaluates the video and technical quality of the generated videos, such as visual realism, motion smoothness and temporal consistency. High-quality videos are generally more engaging and credible to audiences, while content that is obviously AI-generated may perform worse in contexts where viewers are sensitive to AI usage. However, complete indistinguishability from human-created content is not always necessary, as some videos may intentionally adopt a stylised and clearly AI-generated aesthetic.
 
 1. Fréchet Video Distance (FVD)
-    - Measures similarity between generated and real video distributions
+    - Measures the statistical similarity between generated and real video feature distributions
     - Evaluates overall realism and perceptual quality
 
-2. Temporal Warping Error
-    - Measures frame-to-frame consistency by detecting flickering or abrupt changes
-    - Evaluates temporal coherence
-
-3. Motion Consistency Score
-    - Evaluates smoothness, realism, and physical plausibility of movement
+2. Mean Opinion Score (MOS)
+    - Human evaluators rate perceived realism, visual quality and overall appeal
+    - Captures subjective quality aspects that automated metrics may miss
 
 ## 3. Prompt Alignment
 Evaluates how accurately the generated video reflects the intended prompt, message, or branding requirements.
 
 1. CLIP Score
     - Measures alignment between the text prompt and generated video content
-    - Evaluates semantic correctness
 
 2. Style Consistency Metrics
     - Measures consistency of visual style throughout the generated video
     - Relevant for maintaining branding and aesthetic coherence in social media campaigns
 
-## 4. Performance
+## 4. Real-World Performance
 Evaluates how well the generated video is received by audiences and how effectively it fulfils its intended purpose, such as driving engagement or achieving advertising objectives.
 
-1. Mean Opinion Score (MOS)
-    - Human evaluators rate perceived quality, realism, or appeal
+1. Expert Evaluation
+    - Expert social media content creators evaluate virality potential, advertisement effectiveness, or overall content quality
 
-2. A/B Preference Testing
+2. Engagement Metrics
+    - Measures views, likes, shares, comments
+    - For advertising videos, measure click-through rates, conversions, or sales outcomes
+
+3. A/B Preference Testing
     - Users compare two generated videos and select the preferred output
     - To identify patterns that better capture audience attention
 
-3. Expert Evaluation
-    - Expert social media content creators evaluate virality potential, advertisement effectiveness, or overall content quality
 
-4. Engagement Metrics
-    - Measures views, likes, shares, comments which are direct indicators of video performance
-
-5. Marketing Performance Metrics
-    - Measures click-through rates, conversions, or sales outcomes
-    - Relevant for videos generated for advertisement campaigns
+# Evaluation Methodology
+- VBench framework for automated evaluation of video generation quality, temporal consistency, motion realism, and prompt alignment
+- Computational benchmarking for memory consumption, inference throughput and generation time
+- Human evaluation using MOS, A/B preference testing or expert assessment
+- Real-world performance analysis using engagement metrics or marketing performance
+ 
