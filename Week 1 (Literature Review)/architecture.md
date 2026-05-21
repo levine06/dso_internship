@@ -1,4 +1,5 @@
 # 1. Video Generation Pipeline
+## Model Parts
 1. Text encoder
     - converts prompt into vector embeddings
     - e.g. CLIP text encoder, T5, LLM-based text encoder
@@ -15,6 +16,30 @@
 4. Scheduler
     - Uses the predicted noise from denoising network to determine how the sample should be updated at each timestep
     - e.g. DDPM, DDIM, Euler, DPM-Solver, PNDM
+
+## Training Pipeline
+1. Data preprocessing
+    - raw videos + captions are cleaned and standardised to create a clean training video-text dataset
+        - remove corrupt videos, resize videos, standardize FPS, split scenes using PySceneDetect, caption alignment etc
+2. Train VAE or use pretrained VAE 
+    - VAE learns video → latent representation as diffusion on raw pixels is too expensive
+3. Pass all training videos through the encoder to create compressed latent videos which is used to train diffusion model
+    - Diffusion model trains on latents not pixels
+4. Text encoder converts prompts into embeddings which are used as conditioning info
+5. Forward diffusion
+    - Random noise is added to latent video representations according to scheduler noise schedule
+6. Train denoiser (U-Net or transformer)
+    - Denoiser learns to predict the added noise, using noisy latent, the timestep and text condition
+    - denoiser learns the reverse diffusion process
+
+## Inference Pipeline
+1. Encode text prompt
+2. Start with pure random noise
+3. Reverse diffusion
+    - Denoiser predicts noise at each timestep and scheduler computes the latent update step
+    - Outputs a clean latent
+4. Decode latent into video
+    - VAE decoder converts the clean latent into the final video
 
 # 2. Denoising Networks
 ## U-Net Denoisers
