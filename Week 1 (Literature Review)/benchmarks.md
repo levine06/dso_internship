@@ -57,6 +57,4 @@ Evaluates how well the generated video is received by audiences and how effectiv
 # Evaluation Methodology
 - VBench framework for automated evaluation of video generation quality, temporal consistency, motion realism, and prompt alignment
 - Computational benchmarking for memory consumption, inference throughput and generation time
-- Human evaluation using MOS, A/B preference testing or expert assessment
-- Real-world performance analysis using engagement metrics or marketing performance
- 
+- Calculate FVD and CLIP scores
