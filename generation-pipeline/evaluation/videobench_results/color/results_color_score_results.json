@@ -1,0 +1,15 @@
+{
+    "average_scores": {
+        "hunyuanvideo": 3.0,
+        "open_sora": 3.0,
+        "wan": 2.0
+    },
+    "scores": {
+        "0": {
+            "prompt_en": "A brush mixes red, blue, and yellow paint on a white palette. The camera is close-up. Bright studio lighting, vivid color detail",
+            "hunyuanvideo": 3,
+            "open_sora": 3,
+            "wan": 2
+        }
+    }
+}

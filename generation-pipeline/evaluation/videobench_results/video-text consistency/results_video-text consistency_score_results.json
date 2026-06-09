@@ -1,0 +1,27 @@
+{
+    "average_scores": {
+        "hunyuanvideo": 4.666666666666667,
+        "open_sora": 5.0,
+        "wan": 4.333333333333333
+    },
+    "scores": {
+        "0": {
+            "prompt_en": "A woman walks slowly across a living room holding a coffee cup. The camera remains steady. Her clothing and the room stay consistent",
+            "hunyuanvideo": 5,
+            "open_sora": 5,
+            "wan": 4
+        },
+        "1": {
+            "prompt_en": "A skateboarder jumps over a small ramp. The camera follows from the side. Smooth motion blur, energetic sports style",
+            "hunyuanvideo": 5,
+            "open_sora": 5,
+            "wan": 5
+        },
+        "2": {
+            "prompt_en": "A brush mixes red, blue, and yellow paint on a white palette. The camera is close-up. Bright studio lighting, vivid color detail",
+            "hunyuanvideo": 4,
+            "open_sora": 5,
+            "wan": 4
+        }
+    }
+}

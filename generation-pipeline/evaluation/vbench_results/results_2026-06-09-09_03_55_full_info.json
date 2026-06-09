@@ -1,0 +1,29 @@
+[
+    {
+        "prompt_en": "opensora_prompt_P002",
+        "dimension": [
+            "dynamic_degree"
+        ],
+        "video_list": [
+            "/home/jovyan/dso_internship/generation-pipeline/evaluation/vbench_inputs/dynamic_degree/opensora_prompt_P002.mp4"
+        ]
+    },
+    {
+        "prompt_en": "wan_prompt_P002",
+        "dimension": [
+            "dynamic_degree"
+        ],
+        "video_list": [
+            "/home/jovyan/dso_internship/generation-pipeline/evaluation/vbench_inputs/dynamic_degree/wan_prompt_P002.mp4"
+        ]
+    },
+    {
+        "prompt_en": "hunyuan_prompt_P002",
+        "dimension": [
+            "dynamic_degree"
+        ],
+        "video_list": [
+            "/home/jovyan/dso_internship/generation-pipeline/evaluation/vbench_inputs/dynamic_degree/hunyuan_prompt_P002.mp4"
+        ]
+    }
+]

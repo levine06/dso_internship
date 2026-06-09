@@ -1,0 +1,35 @@
+[
+    {
+        "prompt_en": "A woman walks slowly across a living room holding a coffee cup. The camera remains steady. Her clothing and the room stay consistent",
+        "dimension": [
+            "video-text consistency"
+        ],
+        "videos": {
+            "open_sora": "/home/jovyan/dso_internship/generation-pipeline/evaluation/videobench_inputs/data/video-text consistency/open_sora/A woman walks slowly across a living room holding a coffee cup. The camera remains steady. Her clothing and the room stay consistent.mp4",
+            "wan": "/home/jovyan/dso_internship/generation-pipeline/evaluation/videobench_inputs/data/video-text consistency/wan/A woman walks slowly across a living room holding a coffee cup. The camera remains steady. Her clothing and the room stay consistent.mp4",
+            "hunyuanvideo": "/home/jovyan/dso_internship/generation-pipeline/evaluation/videobench_inputs/data/video-text consistency/hunyuanvideo/A woman walks slowly across a living room holding a coffee cup. The camera remains steady. Her clothing and the room stay consistent.mp4"
+        }
+    },
+    {
+        "prompt_en": "A skateboarder jumps over a small ramp. The camera follows from the side. Smooth motion blur, energetic sports style",
+        "dimension": [
+            "video-text consistency"
+        ],
+        "videos": {
+            "open_sora": "/home/jovyan/dso_internship/generation-pipeline/evaluation/videobench_inputs/data/video-text consistency/open_sora/A skateboarder jumps over a small ramp. The camera follows from the side. Smooth motion blur, energetic sports style.mp4",
+            "wan": "/home/jovyan/dso_internship/generation-pipeline/evaluation/videobench_inputs/data/video-text consistency/wan/A skateboarder jumps over a small ramp. The camera follows from the side. Smooth motion blur, energetic sports style.mp4",
+            "hunyuanvideo": "/home/jovyan/dso_internship/generation-pipeline/evaluation/videobench_inputs/data/video-text consistency/hunyuanvideo/A skateboarder jumps over a small ramp. The camera follows from the side. Smooth motion blur, energetic sports style.mp4"
+        }
+    },
+    {
+        "prompt_en": "A brush mixes red, blue, and yellow paint on a white palette. The camera is close-up. Bright studio lighting, vivid color detail",
+        "dimension": [
+            "video-text consistency"
+        ],
+        "videos": {
+            "open_sora": "/home/jovyan/dso_internship/generation-pipeline/evaluation/videobench_inputs/data/video-text consistency/open_sora/A brush mixes red, blue, and yellow paint on a white palette. The camera is close-up. Bright studio lighting, vivid color detail.mp4",
+            "wan": "/home/jovyan/dso_internship/generation-pipeline/evaluation/videobench_inputs/data/video-text consistency/wan/A brush mixes red, blue, and yellow paint on a white palette. The camera is close-up. Bright studio lighting, vivid color detail.mp4",
+            "hunyuanvideo": "/home/jovyan/dso_internship/generation-pipeline/evaluation/videobench_inputs/data/video-text consistency/hunyuanvideo/A brush mixes red, blue, and yellow paint on a white palette. The camera is close-up. Bright studio lighting, vivid color detail.mp4"
+        }
+    }
+]

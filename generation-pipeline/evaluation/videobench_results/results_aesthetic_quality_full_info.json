@@ -1,0 +1,13 @@
+[
+    {
+        "prompt_en": "A brush mixes red, blue, and yellow paint on a white palette. The camera is close-up. Bright studio lighting, vivid color detail",
+        "dimension": [
+            "aesthetic_quality"
+        ],
+        "videos": {
+            "open_sora": "/home/jovyan/dso_internship/generation-pipeline/evaluation/videobench_inputs/data/video-text consistency/open_sora/A brush mixes red, blue, and yellow paint on a white palette. The camera is close-up. Bright studio lighting, vivid color detail.mp4",
+            "wan": "/home/jovyan/dso_internship/generation-pipeline/evaluation/videobench_inputs/data/video-text consistency/wan/A brush mixes red, blue, and yellow paint on a white palette. The camera is close-up. Bright studio lighting, vivid color detail.mp4",
+            "hunyuanvideo": "/home/jovyan/dso_internship/generation-pipeline/evaluation/videobench_inputs/data/video-text consistency/hunyuanvideo/A brush mixes red, blue, and yellow paint on a white palette. The camera is close-up. Bright studio lighting, vivid color detail.mp4"
+        }
+    }
+]

@@ -1,0 +1,13 @@
+[
+    {
+        "prompt_en": "A woman walks slowly across a living room holding a coffee cup. The camera remains steady. Her clothing and the room stay consistent",
+        "dimension": [
+            "temporal_consistency"
+        ],
+        "videos": {
+            "open_sora": "/home/jovyan/dso_internship/generation-pipeline/evaluation/videobench_inputs/data/action/open_sora/A woman walks slowly across a living room holding a coffee cup. The camera remains steady. Her clothing and the room stay consistent.mp4",
+            "wan": "/home/jovyan/dso_internship/generation-pipeline/evaluation/videobench_inputs/data/action/wan/A woman walks slowly across a living room holding a coffee cup. The camera remains steady. Her clothing and the room stay consistent.mp4",
+            "hunyuanvideo": "/home/jovyan/dso_internship/generation-pipeline/evaluation/videobench_inputs/data/action/hunyuanvideo/A woman walks slowly across a living room holding a coffee cup. The camera remains steady. Her clothing and the room stay consistent.mp4"
+        }
+    }
+]

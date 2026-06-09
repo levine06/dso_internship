@@ -1,0 +1,31 @@
+{
+    "aesthetic_quality": [
+        0.4387907435496648,
+        [
+            {
+                "video_path": "/home/jovyan/dso_internship/generation-pipeline/evaluation/vbench_inputs/aesthetic_quality/opensora_prompt_P002.mp4",
+                "video_results": 0.45051106810569763
+            },
+            {
+                "video_path": "/home/jovyan/dso_internship/generation-pipeline/evaluation/vbench_inputs/aesthetic_quality/wan_prompt_P003.mp4",
+                "video_results": 0.41114598512649536
+            },
+            {
+                "video_path": "/home/jovyan/dso_internship/generation-pipeline/evaluation/vbench_inputs/aesthetic_quality/hunyuan_prompt_P003.mp4",
+                "video_results": 0.39648666977882385
+            },
+            {
+                "video_path": "/home/jovyan/dso_internship/generation-pipeline/evaluation/vbench_inputs/aesthetic_quality/wan_prompt_P002.mp4",
+                "video_results": 0.5401790738105774
+            },
+            {
+                "video_path": "/home/jovyan/dso_internship/generation-pipeline/evaluation/vbench_inputs/aesthetic_quality/hunyuan_prompt_P002.mp4",
+                "video_results": 0.4940831661224365
+            },
+            {
+                "video_path": "/home/jovyan/dso_internship/generation-pipeline/evaluation/vbench_inputs/aesthetic_quality/opensora_prompt_P003.mp4",
+                "video_results": 0.34033849835395813
+            }
+        ]
+    ]
+}

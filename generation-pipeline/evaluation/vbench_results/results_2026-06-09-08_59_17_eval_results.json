@@ -1,0 +1,19 @@
+{
+    "subject_consistency": [
+        0.9613428303661445,
+        [
+            {
+                "video_path": "/home/jovyan/dso_internship/generation-pipeline/evaluation/vbench_inputs/subject_consistency/hunyuan_prompt_P001.mp4",
+                "video_results": 0.9657228412106633
+            },
+            {
+                "video_path": "/home/jovyan/dso_internship/generation-pipeline/evaluation/vbench_inputs/subject_consistency/wan_prompt_P001.mp4",
+                "video_results": 0.9667452154681087
+            },
+            {
+                "video_path": "/home/jovyan/dso_internship/generation-pipeline/evaluation/vbench_inputs/subject_consistency/opensora_prompt_P001.mp4",
+                "video_results": 0.9515604344196618
+            }
+        ]
+    ]
+}

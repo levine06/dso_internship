@@ -1,0 +1,19 @@
+{
+    "dynamic_degree": [
+        1.0,
+        [
+            {
+                "video_path": "/home/jovyan/dso_internship/generation-pipeline/evaluation/vbench_inputs/dynamic_degree/opensora_prompt_P002.mp4",
+                "video_results": true
+            },
+            {
+                "video_path": "/home/jovyan/dso_internship/generation-pipeline/evaluation/vbench_inputs/dynamic_degree/wan_prompt_P002.mp4",
+                "video_results": true
+            },
+            {
+                "video_path": "/home/jovyan/dso_internship/generation-pipeline/evaluation/vbench_inputs/dynamic_degree/hunyuan_prompt_P002.mp4",
+                "video_results": true
+            }
+        ]
+    ]
+}
