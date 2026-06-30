@@ -1,4 +1,0 @@
-prompt_id,prompt,videobench_dimensions,vbench_dimensions
-P001,A woman walks slowly across a living room holding a coffee cup. The camera remains steady. Her clothing and the room stay consistent.,"temporal_consistency,action,video-text consistency","subject_consistency,background_consistency,motion_smoothness"
-P002,"A skateboarder jumps over a small ramp. The camera follows from the side. Smooth motion blur, energetic sports style.","motion_effects,action,video-text consistency","dynamic_degree,motion_smoothness,aesthetic_quality"
-P003,"A brush mixes red, blue, and yellow paint on a white palette. The camera is close-up. Bright studio lighting, vivid color detail.","color,object_class,video-text consistency,aesthetic_quality,imaging_quality","aesthetic_quality,imaging_quality,motion_smoothness"
