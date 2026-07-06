@@ -129,7 +129,9 @@ In conclusion, Wan may be the most practical option for generating longer clips 
 - Tried to use Wan2GP i2v to create a DSO ad
 - Used ChatGPT to generate images for wan2GP to animate. Then combined the clips together with crossfade using ffmpeg to create the final video
 
+
 Clip 1 - Researcher coding in a lab
+<br>
 <img src="./assets/chatgpt_image_01.png" width = 400>
 
 <details>
