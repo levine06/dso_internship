@@ -18,7 +18,7 @@ The videos are generated across three topics: Second POV videos, military assets
 ## Project Structure
 
 ```text
-generation-pipeline/
+t2v-generation-pipeline/
 ├── video-generation-pipeline.ipynb
 ├── evaluation-pipeline.ipynb
 │

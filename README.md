@@ -126,4 +126,97 @@ In conclusion, Wan may be the most practical option for generating longer clips 
 - Downloaded Wan2GP which is an optimized implementation of Wan designed to reduce memory usage
 
 # Week 7
-- Used ChatGPT to generate images for Wan2GP to animate
+- Tried to use Wan2GP i2v to create a DSO ad
+- Used ChatGPT to generate images for wan2GP to animate. Then combined the clips together with crossfade using ffmpeg to create the final video
+
+Clip 1 - Researcher coding in a lab
+<img src="./assets/chatgpt_image_01.png" width = 400>
+
+<details>
+<summary>Prompt details</summary>
+
+    ChatGPT Prompt:
+    Generate a picture of a cute chibi-style young researcher wearing a white lab coat sits at a workstation in a clean, modern laboratory, typing on a computer with a focused but cheerful expression. The character has soft, rounded chibi proportions, a slightly oversized head, expressive eyes, and a neat, intelligent appearance. On the desk are detailed circuit boards, small robotic components, a compact mechanical arm, scattered technical sketches, and neatly arranged research tools. The computer monitor glows with lines of code and interface graphics, casting a soft blue light. The laboratory background is bright, sleek, and futuristic, with subtle shelves, equipment, and soft ambient lighting that create a professional research atmosphere. The scene should feel inspiring, high-tech, and friendly, with a balanced composition, clear view of the character and desk, and a polished digital illustration style.
+
+    Wan2GP Prompt:
+    The young researcher is typing on a keyboard in a clean and futuristic laboratory, smiling and occasionally blinking while focusing on the computer screen. The lines of code scroll naturally on the monitor, and the robotic arm displayed on the screen rotates gently. The camera slowly pushes in toward the researcher and the monitor with smooth and stable motion. The scene is presented in a polished anime style with cool blue lighting and a soft monitor glow, creating a clean, high-tech, and inspiring atmosphere.
+</details>
+
+<br>
+Clip 2 - Hands on engineering
+<img src="./assets/chatgpt_image_02.png" width = 400>
+
+<details>
+<summary>Prompt details</summary>
+
+    ChatGPT Prompt:
+    Generate a picture of the same chibi-style researcher wearing a white lab coat, safety goggles, and gloves, welding a robot together in a modern factory. Bright electrical sparks fly from the welding point as he works at a clean engineering workbench. On the workbench are circuit boards, robotic parts, technical sketches, and neatly arranged tools. The factory background should look high-tech and professional, with machinery, soft industrial lighting, and a polished digital illustration style. The scene should feel inspiring, innovative, and energetic.
+
+    Wan2GP Prompt:
+    The camera begins in a close-up on the robot’s chest at the welding point, then slowly zooms outward and pans upward to reveal the chibi researcher’s face. The chibi researcher makes small, precise hand movements with the welding tool as bright sparks flicker, burst outward, and fade naturally. The robot’s blue eyes glow softly, and small indicator lights on its body blink on as welding continues. Background robotic arms move subtly and monitor lights flicker gently, while the cool blue factory lighting maintains a high-tech atmosphere. Keep the motion smooth and stable, with the scene naturally evolving from a detail shot of the welding to a fuller reveal of the researcher at work.
+</details>
+
+<br>
+Clip 3 - Robotics
+<img src="./assets/chatgpt_image_03.png" width = 400>
+
+<details>
+<summary>Prompt details</summary>
+
+    ChatGPT Prompt:
+    Generate a picture of the same chibi-style young researcher wearing a white lab coat, flying a drone with a handheld controller inside a clean, modern laboratory. He looks up at the drone with a focused yet cheerful expression as it hovers steadily nearby. In the background, several robodogs move around the lab, adding a sense of active robotics research and innovation. The laboratory should be bright, sleek, and high-tech, with workbenches, monitors, and advanced equipment. Keep the scene in a polished digital illustration style, with a clear view of the researcher, the drone, and the robodogs.
+
+    Wan2GP Prompt:
+    The young researcher holds and operates the drone controller while looking up at the drone. The drone hovers steadily in front of him and moves gently left and right with subtle up-and-down adjustments. The researcher makes small hand movements on the controller and blinks naturally. In the background, several robodogs walk around the laboratory with smooth mechanical motion. The camera slowly pushes in toward the researcher and drone, keeping the scene stable and polished. Monitor lights flicker softly and the futuristic lab maintains a clean, high-tech atmosphere.
+</details>
+
+<br>
+Clip 4 - Team Collaboration
+<img src="./assets/chatgpt_image_04.png" width = 400>
+
+<details>
+<summary>Prompt details</summary>
+
+    ChatGPT Prompt:
+    Generate a picture of several cute chibi-style researchers standing around a round table, pointing at papers and technical drawings on the table while discussing them in a friendly and collaborative manner. They are smiling and interacting with each other, showing teamwork and active discussion. The scene should feel bright, professional, and innovative, with a clean modern laboratory or research workspace in the background. Include subtle details such as documents, sketches, pens, and research materials on the table. Keep the composition clear and balanced, with a polished digital illustration style and an inspiring, teamwork-focused atmosphere.
+
+
+    Wan2GP Prompt:
+    The researchers discuss their ideas around the round table, smiling and nodding as they interact with one another. One researcher points at a paper on the table while another holds up a small robot to show the group. The others look between the papers and the robot, making small hand gestures and natural head movements as they continue their discussion. Keep the motion smooth and subtle, with a friendly and collaborative atmosphere.
+</details>
+
+<br>
+Clip 5 - DSO outro logo
+<img src="./assets/chatgpt_image_05.png" width = 400>
+
+<details>
+<summary>Prompt details</summary>
+
+    ChatGPT Prompt:
+    Create a polished advertisement-style image using the chibi researchers meeting scene as the blurred background. Apply a soft blur and slight dark overlay to the background so it looks professional and cinematic, while still showing the teamwork and laboratory setting. Place the DSO National Laboratories logo clearly on top in the center, sharp and unblurred, with good contrast against the background. 
+
+
+    Wan2GP Prompt:
+    The scene transitions into a polished final end card. The background image of the researchers and laboratory slowly becomes more blurred and slightly darker, while the DSO logo remains sharp in the center. The logo gently scales up and settles into place with a smooth, professional reveal. A subtle blue glow and soft light sweep pass across the logo, making it stand out clearly against the blurred background. Keep the motion minimal, clean, and cinematic, with no scene change, creating a strong closing frame for a recruitment advertisement.
+</details>
+
+<br>
+
+
+The final video generated by Wan2GP with prompts and images from ChatGPT can be found [here](assets/chatgpt_dso_ad.mp4)
+
+
+# Week 8
+- Create a pipeline which first translate the user’s rough video idea into an elaborate 5-clip video plan using nvidia qwen3.5 end point
+- Then qwen3.5 generates text prompts for image generation models to generate required keyframe images, as well as text prompts for i2v models to animate those keyframe images
+- The first keyframe image is generated with local qwen-image using the prompt from qwen3.5. The subsequent 4 keyframe images are generated using qwen-image-edit, passing the first keyframe image as input for subject consistency
+- Then user has to manually use Wan2GP is to animate those keyframe images with the qwen generated images and prompts. This is because Wan2GP doesn’t support CLI
+- The pipeline then finds the generated clips in Wan2GP’s output folder and stitches them together with a crossfade between clips to create the final long video
+
+The final video generated by Wan2GP with prompts and images from Qwen can be found [here](t2i2v-generation-pipeline/qwen_phone_ad.mp4)
+
+## Challenges
+- wan2gp doesn’t have a command line interface like the original wan21, so the pipeline can only be semi-automated. User still needs to manually run wan2gp gradio app and upload the generated keyframes and prompts for wan2gp to generate the clip
+- Tried using qwen-image-2512 to generate keyframe images but not enough memory. Switched to original qwen image instead with quantization
+- Previously used qwen-image to generate 5 keyframes using the prompts created by qwen3.5, but realised it has no context of the previous images generated so there is no subject consistency
+    - Use qwen-image to generate the first image, then use qwen-image-edit to generate the reamining 4 images

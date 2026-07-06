@@ -1,0 +1,22 @@
+{
+  "clip_01.mp4": {
+    "source_keyframe": "clip_01.png",
+    "prompt": "Slow, subtle camera dolly forward towards the phone. Gentle shimmering of the light reflections on the metallic surface. Soft movement of the volumetric fog in the background. No fast motion, no scene changes."
+  },
+  "clip_02.mp4": {
+    "source_keyframe": "clip_02.png",
+    "prompt": "Very slow, subtle camera pan to the right across the camera lenses. A faint, rhythmic pulse of light glides across the glass surfaces of the lenses. Minimal movement, maintaining a steady, premium feel."
+  },
+  "clip_03.mp4": {
+    "source_keyframe": "clip_03.png",
+    "prompt": "The screen slowly fades from black to a vibrant, abstract futuristic wallpaper. As the screen lights up, the reflection on the surface below brightens slightly. Smooth, gradual transition only, no sudden jumps."
+  },
+  "clip_04.mp4": {
+    "source_keyframe": "clip_04.png",
+    "prompt": "The phone rotates extremely slowly on its vertical axis, showcasing its thin profile. The background bokeh lights drift gently out of focus. Smooth, continuous, and slow motion only."
+  },
+  "clip_05.mp4": {
+    "source_keyframe": "clip_05.png",
+    "prompt": "Static shot with very subtle breathing motion of the blue light beam intensity. Tiny dust particles float slowly in the light. No camera movement, no scene changes, maintaining a calm, final presentation look."
+  }
+}
