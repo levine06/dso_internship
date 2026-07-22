@@ -52,9 +52,3 @@ Evaluates how well the generated video is received by audiences and how effectiv
 3. A/B Preference Testing
     - Users compare two generated videos and select the preferred output
     - To identify patterns that better capture audience attention
-
-
-# Evaluation Methodology
-- VBench framework for automated evaluation of video generation quality, temporal consistency, motion realism, and prompt alignment
-- Computational benchmarking for memory consumption, inference throughput and generation time
-- Calculate FVD and CLIP scores

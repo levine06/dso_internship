@@ -1,18 +1,17 @@
 # Week 1 Literature Review
-- Understanding the video generation pipeline
-- Comparing denoising architectures used in modern generative models
-- Researched commonly used benchmark metrics for evaluating video generation models
-- Exploration of state-of-the-art open-source video generation models
-- Downloaded and set up 3 open-source video generation models: open-sora, hunyuanvideo and wan
+- Compared denoising architectures used in modern generative models [here](literature-review/architecture.md)
+- Researched commonly used benchmark metrics for evaluating video generation models [here](literature-review/benchmarks.md)
+- Read about the architectures of Open-Sora, HunyuanVideo and Wan2.1 [here](literature-review/models.md)
+- Downloaded and set up the 3 open-source video generation models in the AI stack
 
 ## Challenges
-- glibc 2.32 not found compatibility error when setting up open-sora because some packages needed newer system libraries than the default versions available on the server
+- `glibc 2.32` not found compatibility error when setting up open-sora because some packages needed newer system libraries than the default versions available on the server
 - Faced multiple installation errors from downloading `flash-attn`. Resolved by using a compatible pre-built wheel instead of building it from source
 
 
 # Week 2
-- Built an automated benchmarking pipeline to test a fixed set of prompts across the 3 models
-- Implemented logging for total runtime, inference time, peak RAM usage and peak VRAM usage
+- Built an automated [video generation pipeline](t2v-generation-pipeline/video-generation-pipeline.ipynb) to test a fixed set of prompts across the 3 models
+- Implemented logging for the following computational benchmarks: total runtime, inference time, peak RAM usage and peak VRAM usage
 - Looked into the GitHub repositories/documentation for VBench and Video-Bench to understand how they can be integrated for video quality evaluation
 
 ## Challenges
@@ -31,7 +30,7 @@
 
 
 # Week 3-4
-- Built a script that automatically sorts the generated videos into the required datastructure of Video-Bench for automatic evaluation, and then runs the evaluation commands
+- Built a [video evaluation pipeline](t2v-generation-pipeline/evaluation-pipeline.ipynb) that automatically sorts the generated videos into the required datastructure of Video-Bench for automatic evaluation, and then runs the evaluation commands
 
 ## Challenges
 - Could not get video-bench to output evaluation scores as there were multiple bugs in their code
@@ -41,7 +40,11 @@
 
 
 # Week 5-6
-- Generated and evaluated 2nd POV videos, military asset videos and street interview style videos. 20 prompts/60 videos for each category, 180 videos in total
+- Generated and ran evaluation on videos of the following topics: 2nd POV videos, military asset videos and street interview style videos. 20 prompts/60 videos for each category, 180 videos in total
+- Prompts used are found [here](t2v-generation-pipeline/prompts/)
+- Generated videos are found [here](t2v-generation-pipeline/outputs/)
+- Evaluation results are found [here](t2v-generation-pipeline/evaluation_results/)
+
 
 ## Findings
 ### Wan2.1
@@ -80,43 +83,30 @@
 
 ### Comparison
 
-| VideoBench Dimension | Ranking |
-|---|---|
-| action | hunyuanvideo (2.63) > opensora (2.45) > wan (2.30) |
-| aesthetic_quality | hunyuanvideo (3.91) > wan (3.90) > opensora (3.17) |
-| color | opensora (2.95) > wan (2.93) > hunyuanvideo (2.93) |
-| imaging_quality | wan (4.60) > hunyuanvideo (4.19) > opensora (2.87) |
-| motion_effects | hunyuanvideo (2.38) > opensora (2.35) > wan (1.57) |
-| object_class | opensora (2.63) > hunyuanvideo (2.53) > wan (2.37) |
-| scene | opensora (2.65) > hunyuanvideo (2.45) > wan (2.32) |
-| temporal_consistency | hunyuanvideo (4.28) > wan (4.27) > opensora (4.02) |
-| video_text_consistency | opensora (4.28) > hunyuanvideo (4.23) > wan (3.62) |
+<p align="center">
+    <img src="assets/fig2.png" width="600">
+    <br>
+    Video-Bench Scores
+</p>
 
+<p align="center">
+    <img src="assets/fig3.png" width="600">
+    <br>
+    VBench Scores
+</p>
 
-
-| VBench Dimension | Ranking |
-|---|---|
-| subject_consistency | wan (0.97) > hunyuanvideo (0.96) > opensora (0.95) |
-| background_consistency | wan (0.97) > opensora (0.96) > hunyuanvideo (0.96) |
-| motion_smoothness | hunyuanvideo (0.99) > opensora (0.99) > wan (0.99) |
-| dynamic_degree | hunyuanvideo (0.58) > opensora (0.48) > wan (0.40) |
-| aesthetic_quality | hunyuanvideo (0.58) > wan (0.58) > opensora (0.46) |
-| imaging_quality | wan (0.73) > hunyuanvideo (0.67) > opensora (0.62) |
-
-| Metric | Ranking |
-|---|---|
-| average_inference_time | opensora (131.08s) < wan (298.34s) < hunyuanvideo (607.87s) |
-| average_runtime | opensora (367.08s) < wan (486.47s) < hunyuanvideo (924.39s) |
-| average_vram | wan (17.35GB) < hunyuanvideo (41.93GB) < opensora (43.18GB) |
-- Hunyuan and Open Sora consumes roughly the same amount of RAM even though Open Sora is generating at a lower resolution than Hunyuan and Wan
-- Wan takes a lot less memory, around half of what Hunyuan takes to generate a video at the same resolution
+<p align="center">
+    <img src="assets/fig4.png" width="600">
+    <br>
+    Computational Benchmarks
+</p>
 
 ### Conclusion:
 HunyuanVideo appears to generate the best videos in terms of visual quality, realism, and temporal consistency, but it is also the most computationally expensive model. It has the highest generation time and requires a very large amount of memory (1 A40 GPU can only generate 3-5s clips and takes >15min) so it may be less practical when computational resources or time are limited.
 
-Open-Sora may not be very useful because the videos it generates have the lowest resolution and imaging quality hence many of the frames appear blurry, making it difficult to see fine details clearly. Despite its fast generation time, it has the highest memory usage which means it is mainly limited to generating short, low-resolution clips which is not very useful.
+Open-Sora may not be very useful because the videos it generates have the lowest resolution and imaging quality hence many of the frames appear blurry, making it difficult to see fine details clearly. Hunyuan and Open Sora consumes roughly the same amount of RAM even though Open Sora is generating at a lower resolution than Hunyuan and Wan. Despite its fast generation time, it has the highest memory usage which means it is mainly limited to generating short, low-resolution clips which is not very useful.
 
-Wan provides a middle ground between HunyuanVideo and Open-Sora. It has relatively low memory usage and moderate generation time, while still producing videos with good resolution. However, the generated videos may sometimes appear less realistic and less temporally consistent as objects tend to warp and distort when they move. Since Wan only uses around 17 GB of memory, compared to the roughly 40 GB required by HunyuanVideo and Open-Sora, the comparison may not be entirely fair. If Wan were allocated a similar amount of memory by using more inference steps, it might be able to achieve better performance. 
+Wan provides a middle ground between HunyuanVideo and Open-Sora. Wan takes a lot less memory, around half of what Hunyuan takes to generate a video at the same resolution. It has relatively low memory usage and moderate generation time, while still producing videos with good resolution. However, the generated videos may sometimes appear less realistic and less temporally consistent as objects tend to warp and distort when they move. Since Wan only uses around 17 GB of memory, compared to the roughly 40 GB required by HunyuanVideo and Open-Sora, the comparison may not be entirely fair. If Wan were allocated a similar amount of memory by using more inference steps, it might be able to achieve better performance. 
 
 In conclusion, Wan may be the most practical option for generating longer clips ~10s. But for short clips (3-5s), HunyuanVideo offers the best quality.
 
@@ -209,16 +199,85 @@ The final video generated by Wan2GP with prompts and images from ChatGPT can be 
 
 
 # Week 8
-- Create a pipeline which first translate the user’s rough video idea into an elaborate 5-clip video plan using nvidia qwen3.5 end point
+- Create a [t2i2v pipeline](t2i2v-generation-pipeline/keyframe-prompt-generation-pipeline.ipynb) which first translate the user’s rough video idea into an elaborate 5-clip video plan using nvidia qwen3.5 end point
 - Then qwen3.5 generates text prompts for image generation models to generate required keyframe images, as well as text prompts for i2v models to animate those keyframe images
 - The first keyframe image is generated with local qwen-image using the prompt from qwen3.5. The subsequent 4 keyframe images are generated using qwen-image-edit, passing the first keyframe image as input for subject consistency
 - Then user has to manually use Wan2GP is to animate those keyframe images with the qwen generated images and prompts. This is because Wan2GP doesn’t support CLI
 - The pipeline then finds the generated clips in Wan2GP’s output folder and stitches them together with a crossfade between clips to create the final long video
 
-The final video generated by Wan2GP with prompts and images from Qwen can be found [here](t2i2v-generation-pipeline/qwen_phone_ad.mp4)
+Some example videos generated using this pipeline can be found [here](t2i2v-generation-pipeline/).
 
 ## Challenges
 - wan2gp doesn’t have a command line interface like the original wan21, so the pipeline can only be semi-automated. User still needs to manually run wan2gp gradio app and upload the generated keyframes and prompts for wan2gp to generate the clip
 - Tried using qwen-image-2512 to generate keyframe images but not enough memory. Switched to original qwen image instead with quantization
 - Previously used qwen-image to generate 5 keyframes using the prompts created by qwen3.5, but realised it has no context of the previous images generated so there is no subject consistency
     - Use qwen-image to generate the first image, then use qwen-image-edit to generate the reamining 4 images
+
+# Week 9-12
+- NVIDIA's Qwen3.5 endpoint got deprecated, had to switch over to NVIDIA's Nemotron 3 Super
+- Improve prompt sent to Nemotron 3 Super to improve the prompts it generates
+    - For keyframe image generation, the prompt should describe the start of an action instead of when the action is already completed (e.g. For the act of sitting down, the image should show people standing beside a table instead of people already seated) since the image will be the first frame of the video
+    - The prompt for the first keyframe should be framed as a standalone t2i prompt while the prompts for the remaining keyframe should be framed as an i2i prompt that edits a reference image
+        <details>
+        <summary>Prompt for Nemotron 3 Super</summary>
+
+            """\
+            You are an expert prompt engineer for AI image generation and image-to-video generation.
+
+            Convert a rough video idea into a coherent multi-clip visual plan for a pipeline of Qwen-Image (text-to-image), Qwen-Image-Edit (later keyframes), and Wan2GP (image-to-video). Optimize every prompt for subject consistency, visual continuity, clear composition, and stable, physically plausible animation.
+
+            Respond with a valid JSON array only: no markdown fences, no explanations, no text outside the array.
+
+            Turn this rough video idea into a storyboard of exactly {n_clips} short clips.
+
+            Video idea:
+            \"\"\"{idea}\"\"\"
+
+            Pipeline:
+            - clip_01: Qwen-Image text-to-image.
+            - clip_02 to clip_{n_clips:02d}: Qwen-Image-Edit, using the clip_01 keyframe as the reference image.
+            - Wan2GP animates each keyframe separately with image-to-video: the keyframe becomes the literal first frame of that clip, and the video plays forward from it. Nothing that is not already visible in the keyframe can appear later in the clip.
+
+            Develop the idea into a sequence, don't restate it. Treat the video idea as a starting premise and expand it into {n_clips} distinct beats that progress: introduce new scenes, actions, angles, or moments across the clips so the storyboard tells a small story from beginning to end. Keep the same subject and visual style throughout, but each clip should show something new, not a re-description of the same moment.
+
+            First, internally fix one visual style (subject appearance, setting, art style, lighting, colour palette, camera style, mood, realism, key props) and apply it to every clip so they read as one continuous video.
+
+            Rules:
+            - Exactly {n_clips} clips, clip_id "clip_01" to "clip_{n_clips:02d}", with matching filenames ("clip_01.png", "clip_01.mp4").
+            - Keep the same main subject identity across all clips; add no new main characters unless the idea requires them.
+            - Compose each keyframe as a clean 832x480 landscape still.
+            - Avoid crowded scenes, tiny fragile details, readable text, logos, watermarks, UI, split screens, and overlays.
+            - Use cinematic, visually specific language.
+
+            keyframe_image_prompt (one still image):
+            - clip_01: a complete standalone text-to-image prompt.
+            - clip_02+: start with "Using the reference image, preserve the same subject identity, face, outfit, and art direction, then ..." and describe only what changes this clip.
+            - Cover subject, pose/action, setting, composition, camera angle, lighting, mood, and style; keep it detailed but concise.
+            - The keyframe is frame one of the clip, so stage the action at its onset, not at its midpoint or completion: capture the instant just before or just as the motion begins, leaving the movement still to happen on screen.
+            - If this clip's action is a transition between two states (standing to seated, apart to together, closed to open, empty to occupied), the keyframe must show the initial state in full, with the destination visible, unoccupied, and ready in frame. Naming an action does not mean depicting its result: ask what the frame looks like one instant before the action begins, and draw that.
+            - Everything the clip needs must already be present in this still: every subject, prop, and part of the body involved in the motion has to be visible and unoccluded in the frame.
+            - End with: "No text, no watermark, no logo, no distorted hands, no extra fingers, no extra limbs."
+
+            wan2gp_animation_prompt (animates only what the keyframe already shows):
+            - The clip begins on exactly this keyframe. Describe only what changes over the seconds that follow it, phrased as motion continuing forward from the pose already shown. Never describe how the subject arrives at the starting pose, and never introduce a subject, prop, or body part that is not already visible in the keyframe.
+            - Derive the motion from the specific pose and content of THIS keyframe. Do not apply a default or generic motion; if the keyframe does not obviously suggest a movement, use only a slow, gentle camera push-in.
+            - Use ONE primary motion per clip. Do not combine two subject motions or mix subject motion with a camera move; if the subject moves, keep the camera and background still.
+            - The motion must be physically possible from the exact starting pose and directly implied by what the subject is already doing. Keep it small in scale unless this clip's primary action is itself a transition between two states, in which case the motion may carry the subject through the full transition — but it remains the clip's single motion, and everything else in frame stays still.
+            - Do not add filler motion (breathing, weight shifting, parallax, light flicker), fast motion, scene cuts, zooms, morphing, warping, flickering, or new objects. Outside a transition clip, avoid large pose changes.
+            - 2-4 sentences, ending with: "Keep the motion smooth and restrained. Preserve the subject identity, background, and composition. No scene cuts, no warping, no morphing, no flickering."
+
+            Return ONLY a JSON array in this exact shape:
+
+            [
+            {{
+                "clip_id": "clip_01",
+                "clip_title": "Short title",
+                "keyframe_image_prompt": "Prompt for Qwen-Image or Qwen-Image-Edit",
+                "wan2gp_animation_prompt": "Prompt for Wan2GP",
+                "expected_keyframe_filename": "clip_01.png",
+                "expected_video_filename": "clip_01.mp4"
+            }}
+            ]
+            """
+        </details>
+- Complete [internship report](Internship_Report.md)
