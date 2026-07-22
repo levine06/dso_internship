@@ -23,13 +23,13 @@ In total, 180 videos were generated and evaluated. The videos generated can be f
     <em>Fig 1: Summary of benchmarking & evaluation pipeline</em>
 </p>
 
-# 3.1 Limitations
+## 3.1 Limitations
 One limitation of the benchmarking setup was that the 3 models did not support the same output resolution. Open-Sora supports 256p and 768p video generation but a single NVIDIA A40 GPU only had enough memory to generate videos at 256p. For Wan2.1, videos were generated at 480p, which is its lowest supported resolution, as it does not support 256p. HunyuanVideo supports custom resolutions so it was configured to match Wan2.1 at 480p. These differences in output resolution create unfairness when comparing runtime, memory usage and video quality since a higher resolution video would naturally take more resources to generate and have a better imaging quality.
 
 # 4. Benchmark Results
 Using the setup described in Section 3, each model's 60 generated videos were evaluated on quality and computational cost. Video quality was assessed with Video-Bench and VBench, while inference time, total runtime, peak RAM, and peak VRAM were logged during generation. 
 
-# 4.1 Quality Benchmarks
+## 4.1 Quality Benchmarks
 <p align="center">
     <img src="assets/fig2.png" width="600">
     <br>
@@ -50,7 +50,7 @@ Using the setup described in Section 3, each model's 60 generated videos were ev
 
 **Semantic alignment.** Open-Sora scored highest on the Video-Bench dimensions concerned with matching the prompt — video-text consistency (4.28), object class (2.63), and scene (2.65) — as well as colour (2.95).
 
-# 4.2 Computational Benchmarks
+## 4.2 Computational Benchmarks
 <p align="center">
     <img src="assets/fig4.png" width="600">
     <br>
@@ -68,7 +68,7 @@ In conclusion, Wan2.1 may be the most practical option when computational resour
 # 5. Text-to-image-to-video (T2I2V) Pipeline
 The benchmark results show that generating 65-frame videos with 50 inference steps, equivalent to clips of approximately 3–5 seconds, requires more than 40 GB of VRAM for Open-Sora and HunyuanVideo, and approximately 17 GB for Wan2.1. As a result, a single NVIDIA A40 GPU with 48 GB of VRAM can only support the generation of short video clips. Producing longer videos for social media therefore requires multiple clips to be generated and stitched together. However, a purely text-to-video (T2V) approach cannot reliably maintain subject consistency across independently generated clips.
 
-To address this limitation, a [text-to-image-to-video (T2I2V) pipeline](t2i2v-generation-pipeline/keyframe-prompt-generation-pipeline.ipynb) was developed. The pipeline takes a rough video idea from the user and uses NVIDIA’s Nemotron 3 Super [8] to transform it into a five-clip storyboard. Nemotron 3 Super then generates prompts for Qwen-Image [6] to create the required keyframes, as well as prompts for Wan2GP to animate those keyframes. The first keyframe is generated using Qwen-Image. The remaining four keyframes are generated using Qwen-Image-Edit [6], with the first keyframe supplied as a reference image to enable subject consistency across the 5 keyframes. Wan2GP is then used to animate the keyframes into short video clips.
+To address this limitation, a [text-to-image-to-video (T2I2V) pipeline](t2i2v-generation-pipeline/keyframe-prompt-generation-pipeline.ipynb) was developed. The pipeline takes a rough video idea from the user and uses NVIDIA’s Nemotron 3 Super [8] to transform it into a five-clip storyboard. Nemotron 3 Super then generates prompts for Qwen-Image [6] to create the required keyframes, as well as prompts for Wan2GP to animate those keyframes. The complete prompt used for Nemotron 3 Super is included in Appendix A. The first keyframe is generated using Qwen-Image. The remaining four keyframes are generated using Qwen-Image-Edit [6], with the first keyframe supplied as a reference image to enable subject consistency across the 5 keyframes. Wan2GP is then used to animate the keyframes into short video clips.
 
 Wan2GP was selected because the benchmark results showed that Wan2.1 had the lowest VRAM usage among the three evaluated models. However, the standard Wan2.1 I2V 480p model still encountered out-of-memory errors on the NVIDIA A40 GPU. Wan2GP [7] was therefore used instead, as it provides a memory-optimised implementation of Wan [1].
 
@@ -107,3 +107,84 @@ The videos generated can be found [here](t2i2v-generation-pipeline/).
 [7] DeepBeepMeep, "Wan2GP: A fast AI video generator for the GPU poor," GitHub repository, 2025. [Online]. Available: https://github.com/deepbeepmeep/Wan2GP. [Accessed: Jul. 21, 2026].
 
 [8] NVIDIA, "NVIDIA Nemotron 3 Super technical report," NVIDIA Research, 2026. [Online]. Available: https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf
+
+# Appendix A: Prompt Used for NVIDIA Nemotron 3 Super
+The following system prompt and user prompt template were used to instruct NVIDIA Nemotron 3 Super to convert a user’s rough video idea into a five-clip storyboard and generate prompts for Qwen-Image, Qwen-Image-Edit, and Wan2GP.
+
+## A.1 System Prompt
+```
+You are an expert prompt engineer for AI image generation and image-to-video generation.
+
+
+Convert a rough video idea into a coherent multi-clip visual plan for a pipeline of Qwen-Image (text-to-image), Qwen-Image-Edit (later keyframes), and Wan2GP (image-to-video). Optimize every prompt for subject consistency, visual continuity, clear composition, and stable, physically plausible animation.
+
+
+Respond with a valid JSON array only: no markdown fences, no explanations, no text outside the array.
+```
+
+## A.2 User Prompt Template
+```
+Turn this rough video idea into a storyboard of exactly <N_CLIPS> short clips.
+
+
+Video idea:
+
+
+"""
+<USER_IDEA>
+"""
+
+
+Pipeline:
+- clip_01: Qwen-Image text-to-image.
+- clip_02 to clip_<LAST_CLIP>: Qwen-Image-Edit, using the clip_01 keyframe as the reference image.
+- Wan2GP animates each keyframe separately with image-to-video: the keyframe becomes the literal first frame of that clip, and the video plays forward from it. Nothing that is not already visible in the keyframe can appear later in the clip.
+
+
+Develop the idea into a sequence, don't restate it. Treat the video idea as a starting premise and expand it into <N_CLIPS> distinct beats that progress: introduce new scenes, actions, angles, or moments across the clips so the storyboard tells a small story from beginning to end. Keep the same subject and visual style throughout, but each clip should show something new, not a re-description of the same moment.
+
+
+First, internally fix one visual style (subject appearance, setting, art style, lighting, colour palette, camera style, mood, realism, key props) and apply it to every clip so they read as one continuous video.
+
+
+Rules:
+- Exactly <N_CLIPS> clips, clip_id "clip_01" to "clip_<LAST_CLIP>", with matching filenames ("clip_01.png", "clip_01.mp4").
+- Keep the same main subject identity across all clips; add no new main characters unless the idea requires them.
+- Compose each keyframe as a clean 832×480 landscape still.
+- Avoid crowded scenes, tiny fragile details, readable text, logos, watermarks, UI, split screens, and overlays.
+- Use cinematic, visually specific language.
+
+
+keyframe_image_prompt (one still image):
+- clip_01: a complete standalone text-to-image prompt.
+- clip_02+: start with "Using the reference image, preserve the same subject identity, face, outfit, and art direction, then ..." and describe only what changes this clip.
+- Cover subject, pose/action, setting, composition, camera angle, lighting, mood, and style; keep it detailed but concise.
+- The keyframe is frame one of the clip, so stage the action at its onset, not at its midpoint or completion: capture the instant just before or just as the motion begins, leaving the movement still to happen on screen.
+- If this clip's action is a transition between two states (standing to seated, apart to together, closed to open, empty to occupied), the keyframe must show the initial state in full, with the destination visible, unoccupied, and ready in frame. Naming an action does not mean depicting its result: ask what the frame looks like one instant before the action begins, and draw that.
+- Everything the clip needs must already be present in this still: every subject, prop, and part of the body involved in the motion has to be visible and unoccluded in the frame.
+- End with: "No text, no watermark, no logo, no distorted hands, no extra fingers, no extra limbs."
+
+
+wan2gp_animation_prompt (animates only what the keyframe already shows):
+- The clip begins on exactly this keyframe. Describe only what changes over the seconds that follow it, phrased as motion continuing forward from the pose already shown. Never describe how the subject arrives at the starting pose, and never introduce a subject, prop, or body part that is not already visible in the keyframe.
+- Derive the motion from the specific pose and content of THIS keyframe. Do not apply a default or generic motion; if the keyframe does not obviously suggest a movement, use only a slow, gentle camera push-in.
+- Use ONE primary motion per clip. Do not combine two subject motions or mix subject motion with a camera move; if the subject moves, keep the camera and background still.
+- The motion must be physically possible from the exact starting pose and directly implied by what the subject is already doing. Keep it small in scale unless this clip's primary action is itself a transition between two states, in which case the motion may carry the subject through the full transition—but it remains the clip's single motion, and everything else in frame stays still.
+- Do not add filler motion (breathing, weight shifting, parallax, light flicker), fast motion, scene cuts, zooms, morphing, warping, flickering, or new objects. Outside a transition clip, avoid large pose changes.
+- 2–4 sentences, ending with: "Keep the motion smooth and restrained. Preserve the subject identity, background, and composition. No scene cuts, no warping, no morphing, no flickering."
+
+
+Return ONLY a JSON array in this exact shape:
+
+
+[
+  {
+    "clip_id": "clip_01",
+    "clip_title": "Short title",
+    "keyframe_image_prompt": "Prompt for Qwen-Image or Qwen-Image-Edit",
+    "wan2gp_animation_prompt": "Prompt for Wan2GP",
+    "expected_keyframe_filename": "clip_01.png",
+    "expected_video_filename": "clip_01.mp4"
+  }
+]
+```
